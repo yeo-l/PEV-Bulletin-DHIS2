@@ -1,0 +1,336 @@
+# Dépendances
+/node_modules
+/.pnp
+.pnp.js
+
+# Production builds
+/build
+/dist
+/out
+/.next
+
+# Environnement
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Logs personnalisés
+/logs
+*.log
+
+# Cache
+.npm
+.eslintcache
+.stylelintcache
+.cache
+
+# Cache Next.js
+/.next/
+/out/
+
+# Cache Nuxt.js
+.nuxt
+dist
+
+# Cache Vuepress
+.vuepress/dist
+
+# Cache Serverless
+.serverless/
+
+# Cache FuseBox
+.fusebox/
+
+# Cache DynamoDB Local
+.dynamodb/
+
+# Cache TernJS
+.tern-port
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# Configuration IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS générés
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Fichiers temporaires
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Coverage des tests
+/coverage
+/.nyc_output
+.lcov
+
+# Fichiers de test
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# Storybook
+.storybook-out
+
+# Tailwind
+.tailwindcss
+
+# Vercel
+.vercel
+
+# Turbo
+.turbo
+
+# DHIS2 spécifique
+d2.config.js.local
+.d2
+.d2cache
+dhis2-app-*.zip
+
+# Exports et rapports générés
+/exports
+/reports
+*.pdf
+*.docx
+*.pptx
+
+# Données de test
+/test-data
+/mock-data
+seed-data.json
+
+# Configuration locale
+config.local.json
+settings.local.json
+
+# Certificats et clés
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+
+# Base de données locale
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup
+*.backup
+*.bak
+*.old
+
+# Fichiers de monitoring
+newrelic_agent.log
+dd-trace.log
+
+# Lock files (garder yarn.lock OU package-lock.json, pas les deux)
+# package-lock.json
+# yarn.lock
+
+# Analytics
+.analytics
+
+# Webpack
+.webpack
+
+# Parcel
+.parcel-cache
+
+# Rush
+common/temp/
+
+# TypeScript
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# next.js build output
+.next
+
+# nuxt.js build output
+.nuxt
+
+# vuepress build output
+.vuepress/dist
+
+# Serverless directories
+.serverless
+
+# FuseBox cache
+.fusebox/
+
+# DynamoDB Local files
+.dynamodb/
+
+# PWA
+sw.js
+sw.js.map
+workbox-*.js
+workbox-*.js.map
+
+# Electron
+/dist_electron
+
+# Folder view configuration files
+.DS_Store
+Desktop.ini
+
+# Thumbnail cache files
+._*
+Thumbs.db
+
+# Files that might appear on external disks
+.Spotlight-V100
+.Trashes
+
+# Compiled binary addons (https://nodejs.org/api/addons.html)
+build/Release
+
+# Dependency directories
+jspm_packages/
+
+# TypeScript v1 declaration files
+typings/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variables file
+.env.test
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+
+# next.js build output
+.next
+
+# nuxt.js build output
+.nuxt
+
+# rollup.js default build output
+dist/
+
+# Uncomment the public line in if your project uses Gatsby
+# https://nextjs.org/docs/api-reference/next.config.js/cdn-support-with-asset-prefix
+# public
+
+# Storybook build outputs
+.out
+.storybook-out
+
+# vuepress build output
+.vuepress/dist
+
+# Serverless directories
+.serverless
+
+# FuseBox cache
+.fusebox/
+
+# DynamoDB Local files
+.dynamodb/
+
+# TernJS port file
+.tern-port
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# Temporary folders
+tmp/
+temp/
+
+# Editor directories and files
+.vscode
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Specific to this project
+/public/uploads
+/public/temp
+/src/temp
+bulletin-export-*

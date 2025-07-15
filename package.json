@@ -1,0 +1,33 @@
+{
+  "name": "pev-bulletin-dhis2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "next dev",
+    "build": "next build && d2-app-scripts build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "next": "^15.4.1",
+    "react": "18.3",
+    "react-dom": "18.3"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.31.0",
+    "eslint-config-next": "^15.4.1",
+    "jest": "^30.0.4",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.11",
+    "typescript": "5.5"
+  },
+  "keywords": ["dhis2", "pev", "vaccination", "bulletin", "surveillance"],
+  "author": "PEV Team",
+  "license": "MIT"
+}
