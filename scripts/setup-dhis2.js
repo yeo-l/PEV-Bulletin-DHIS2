@@ -17,7 +17,7 @@ class DHIS2Setup {
     this.password = options.password
     this.apiUrl = `${this.baseUrl}/api`
     
-    // Configuration de l'instance axios
+    // Configuration de l'instance axios TEST COMMIT
     this.client = axios.create({
       baseURL: this.apiUrl,
       auth: {

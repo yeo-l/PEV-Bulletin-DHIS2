@@ -64,6 +64,7 @@ class BulletinPEVDeployer {
       console.log('4. Validation des assets')
       console.log('5. Création du package')
       console.log('6. Génération des métadonnées')
+      // GGDGDC
       
       await this.checkPrerequisites()
       await this.cleanup()
