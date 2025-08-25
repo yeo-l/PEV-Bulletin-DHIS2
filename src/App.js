@@ -14,14 +14,16 @@ const queryClient = new QueryClient({
   }
 })
 
-const appConfig = {
-  baseUrl: process.env.REACT_APP_DHIS2_BASE_URL || window.location.origin,
-  apiVersion: 38
+const getAppConfig = () => {
+  const isBrowser = typeof window !== 'undefined'
+  const baseUrl = process.env.NEXT_PUBLIC_DHIS2_BASE_URL || process.env.DHIS2_BASE_URL || (isBrowser ? window.location.origin : '')
+  const apiVersion = Number(process.env.NEXT_PUBLIC_DHIS2_API_VERSION || process.env.DHIS2_API_VERSION || 38)
+  return { baseUrl, apiVersion }
 }
 
 function App() {
   return (
-    <DataProvider config={appConfig}>
+    <DataProvider config={getAppConfig()}>
       <QueryClientProvider client={queryClient}>
         <CssReset />
         <CssVariables />
