@@ -2,9 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Import des polices */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* Import des polices avec optimisations de performance */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap&subset=latin');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap&subset=latin');
 
 /* Variables CSS personnalisées pour la compatibilité DHIS2 */
 :root {

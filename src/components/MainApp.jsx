@@ -1,15 +1,18 @@
-import React, { useState } from 'react'
+import React, { useState, useCallback, lazy, Suspense } from 'react'
 import { 
   Menu, 
   MenuItem, 
   HeaderBar,
-  Button
+  Button,
+  CircularLoader
 } from '@dhis2/ui'
-import BulletinConfig from './BulletinConfig/BulletinConfig'
-import BulletinGenerator from './BulletinGenerator/BulletinGenerator'
-import BulletinHistory from './BulletinHistory/BulletinHistory'
-import AIAssistant from './AIAssistant/AIAssistant'
 import { FileText, Settings, Bot, History } from 'lucide-react'
+
+// Lazy loading pour optimiser les performances
+const BulletinConfig = lazy(() => import('./BulletinConfig/BulletinConfig'))
+const BulletinGenerator = lazy(() => import('./BulletinGenerator/BulletinGenerator'))
+const BulletinHistory = lazy(() => import('./BulletinHistory/BulletinHistory'))
+const AIAssistant = lazy(() => import('./AIAssistant/AIAssistant'))
 
 const MainApp = () => {
   const [activeTab, setActiveTab] = useState('config')
@@ -21,16 +24,47 @@ const MainApp = () => {
     { id: 'history', label: 'Historique', icon: History }
   ]
 
+  // Utilisation de useCallback pour optimiser les re-renders
+  const handleTabChange = useCallback((tabId) => {
+    setActiveTab(tabId)
+  }, [])
+
+  const toggleAI = useCallback(() => {
+    setShowAI(prev => !prev)
+  }, [])
+
   const renderContent = () => {
+    const LoadingFallback = () => (
+      <div className="flex items-center justify-center h-64">
+        <CircularLoader />
+      </div>
+    )
+
     switch(activeTab) {
       case 'config':
-        return <BulletinConfig />
+        return (
+          <Suspense fallback={<LoadingFallback />}>
+            <BulletinConfig />
+          </Suspense>
+        )
       case 'generate':
-        return <BulletinGenerator />
+        return (
+          <Suspense fallback={<LoadingFallback />}>
+            <BulletinGenerator />
+          </Suspense>
+        )
       case 'history':
-        return <BulletinHistory />
+        return (
+          <Suspense fallback={<LoadingFallback />}>
+            <BulletinHistory />
+          </Suspense>
+        )
       default:
-        return <BulletinConfig />
+        return (
+          <Suspense fallback={<LoadingFallback />}>
+            <BulletinConfig />
+          </Suspense>
+        )
     }
   }
 
@@ -60,7 +94,7 @@ const MainApp = () => {
                     </div>
                   }
                   active={activeTab === item.id}
-                  onClick={() => setActiveTab(item.id)}
+                  onClick={() => handleTabChange(item.id)}
                 />
               )
             })}
@@ -70,7 +104,7 @@ const MainApp = () => {
             <Button
               secondary
               small
-              onClick={() => setShowAI(!showAI)}
+              onClick={toggleAI}
               icon={<Bot size={16} />}
             >
               Assistant IA
@@ -86,7 +120,13 @@ const MainApp = () => {
         {/* AI Assistant Sidebar */}
         {showAI && (
           <div className="w-80 bg-white border-l shadow-sm">
-            <AIAssistant />
+            <Suspense fallback={
+              <div className="flex items-center justify-center h-32">
+                <CircularLoader small />
+              </div>
+            }>
+              <AIAssistant />
+            </Suspense>
           </div>
         )}
       </div>

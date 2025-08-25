@@ -18,6 +18,20 @@ const nextConfig = {
   output: 'export',
   trailingSlash: true,
   
+  // Optimisations de performance
+  experimental: {
+    optimizeCss: true,
+    scrollRestoration: true,
+  },
+  
+  // Compression et optimisation
+  compress: true,
+  
+  // Configuration du cache
+  generateBuildId: async () => {
+    return 'pev-bulletin-' + Date.now()
+  },
+  
   // Configuration TypeScript (optionnel)
   typescript: {
     ignoreBuildErrors: false

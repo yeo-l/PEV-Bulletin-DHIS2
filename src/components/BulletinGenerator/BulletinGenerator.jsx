@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import { 
   Card, 
   Button,
@@ -19,8 +19,8 @@ import {
 } from 'lucide-react'
 import BulletinPreview from './BulletinPreview'
 import DataVisualization from './DataVisualization'
-import ExportService from '../services/ExportService'
-import DHIS2Service from '../services/DHIS2Service'
+import ExportService from '../../services/ExportService'
+import DHIS2Service from '../../services/DHIS2Service'
 
 const BulletinGenerator = () => {
   const [activeTab, setActiveTab] = useState('preview')
@@ -29,8 +29,9 @@ const BulletinGenerator = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('')
   const [error, setError] = useState(null)
 
-  const dhis2Service = new DHIS2Service()
-  const exportService = new ExportService()
+  // Utilisation de useMemo pour éviter de recréer les services à chaque render
+  const dhis2Service = useMemo(() => new DHIS2Service(), [])
+  const exportService = useMemo(() => new ExportService(), [])
 
   // Charger la configuration sauvegardée
   const { data: configData, loading: configLoading } = useDataQuery({
